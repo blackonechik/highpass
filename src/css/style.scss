@@ -1,0 +1,779 @@
+@import "common.scss";
+@import "_mixin.scss";
+
+@font-face {
+    font-family: 'Roboto';
+    src: local('Roboto-Regular'),
+        url('../fonts/Roboto-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: local('Roboto-Bold'),
+        url('../fonts/Roboto-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'TTFirsNeue';
+    src: local('TTFirsNeue-Regular'),
+        url('../fonts/TTFirsNeue-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'TTFirsNeue';
+    src: local('TTFirsNeue-Medium'),
+        url('../fonts/TTFirsNeue-Medium.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'TTFirsNeue';
+    src: local('TTFirsNeue-Bold'),
+        url('../fonts/TTFirsNeue-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.logo {
+    display: block;
+}
+
+.logo-img {
+    width: 192.25px;
+    height: 31px;
+}
+
+.burger-icon {
+    display: none;
+    width: 20px;
+    height: 20px;
+}
+
+.btn {
+    padding: 14px 21px;
+    border: none;
+    outline: none;
+    color: $colorWhite;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    border: 3px solid $colorOrange;
+    background-color: $colorOrange;
+    cursor: pointer;
+    user-select: none;
+    transition: border 0.3s ease-in-out, background-color 0.3s ease-in-out;
+
+    &:focus-visible {
+        border: 3px solid $colorDarkOrange;
+        background-color: $colorOrange;
+    }
+
+    &:hover {
+        border: 3px solid $colorDirtyOrange;
+        background-color: $colorDirtyOrange;
+    }
+
+    &:active {
+        border: 3px solid $colorDarkOrange;
+        background-color: $colorDarkOrange;
+    }
+
+    &_search {
+        @include cleanBtnStates;
+        justify-self: end;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+    }
+
+    &_project-card {
+        margin-top: auto;
+        padding: 13px 20px;
+        background-color: transparent;
+        border: 3px solid $colorOrange;
+
+        &:focus-visible {
+            border: 3px solid $colorOrange;
+            background-color: $colorDirtyOrange;
+        }
+
+        &:hover {
+            border: 3px solid $colorOrange;
+            background-color: $colorOrange;
+        }
+    }
+
+    &_contacts {
+        @include cleanBtnStates;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 5px;
+        border: none;
+        background-color: transparent;
+    }
+
+    &_form {
+        padding: 12px 19px;
+    }
+}
+
+.visually-hidden {
+    position: absolute !important;
+    clip: rect(1px 1px 1px 1px);
+    /* IE6, IE7 */
+    clip: rect(1px, 1px, 1px, 1px);
+    padding: 0 !important;
+    border: 0 !important;
+    height: 1px !important;
+    width: 1px !important;
+    overflow: hidden;
+}
+
+.text {
+    margin: 0;
+    color: $colorBlack;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0%;
+
+    &_accent {
+        color: $colorLightGrey;
+        line-height: 28px;
+    }
+
+    &_card {
+        @include textLenghtLimit(3);
+        margin-bottom: 10px;
+    }
+
+    &_project-card {
+        @include textLenghtLimit(5);
+        max-width: 295px;
+        margin-bottom: 10px;
+        color: $colorWhite;
+    }
+
+    &_contacts {
+        margin-bottom: 14px;
+        color: $colorGrey;
+    }
+
+    &_footer {
+        color: $colorLightGrey;
+        line-height: 22px;
+    }
+}
+
+// header
+
+.header {
+    &__menu {
+        padding: 25px 0;
+        background-color: $colorBlack;
+    }
+
+    &__submenu {
+        display: none;
+        padding: 12px 0;
+        background-color: $colorDarkGrey;
+    }
+
+    &__container {
+        display: grid;
+        grid-template-columns: 2fr 9fr 1fr;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+    }
+
+    &__nav {
+        justify-self: center;
+        transform: translateX(4px);
+    }
+}
+
+.nav {
+    &__list {
+        @include cleanListStyles;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px 79px;
+    }
+
+    &__link {
+        color: $colorWhite;
+        font-family: 'TTFirsNeue';
+        font-size: 16px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        text-decoration: none;
+        transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out, outline 0.3s ease-in-out;
+
+        &:focus-visible {
+            color: $colorWhite;
+            outline: 5px solid $colorDirtyOrange;
+            outline-offset: -2px;
+            background-color: $colorDirtyOrange;
+        }
+
+        &:hover {
+            color: $colorOrange;
+        }
+
+        &:active {
+            color: $colorDarkOrange;
+            outline: none;
+            background: none;
+        }
+
+    }
+}
+
+
+.search-icon {
+    width: 25px;
+    height: 25px;
+}
+
+.subtitle {
+    margin: 0;
+    font-family: 'TTFirsNeue';
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 104%;
+
+    &_last-works {
+        margin-bottom: 18px;
+    }
+
+    &_about {
+        margin-bottom: 8px;
+        color: $colorWhite;
+    }
+
+    &_projects {
+        margin-bottom: 15px;
+    }
+
+    &_contacts {
+        margin-bottom: 19px;
+    }
+}
+
+
+// hero
+.hero {
+    padding: 41px 0 67px;
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+.main-card {
+    @include backgroundImage("../images/hero/1.webp");
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 58px;
+    color: $colorWhite;
+
+    &__text {
+        margin-bottom: 3px;
+        font-size: 16px;
+        line-height: 19px;
+    }
+
+    &__title {
+        max-width: 430px;
+        margin: 0;
+        margin-bottom: 18px;
+        font-family: 'TTFirsNeue';
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 104%;
+    }
+}
+
+.category-type {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: block;
+    padding: 5px 14px;
+    font-size: 14px;
+    color: $colorWhite;
+    background-color: $colorBlack;
+
+    &_main {
+        top: 16px;
+        right: 17px;
+        padding: 6px 14px;
+    }
+
+    &_small-cards {
+        padding: 7px 14px;
+    }
+}
+
+.last-works {
+    display: flex;
+    flex-direction: column;
+
+    &__cards {
+        display: grid;
+        gap: 30px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__picture:first-of-type {
+        grid-column: span 2;
+    }
+
+    &__image {
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+// about
+
+.about {
+    padding: 34px 0 51px;
+    background-color: $colorBlack;
+
+    &__container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    &__right {
+        padding-top: 28px;
+    }
+
+    &__picture {
+        display: block;
+        margin-bottom: 28px;
+    }
+}
+
+// projects
+
+.projects {
+    padding: 72px 0 34px;
+
+    &__grid {
+        @include cleanListStyles;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(2, 300px);
+        gap: 30px;
+        grid-template-areas:
+            "first-card first-card second-card second-card third-card third-card first-big-card first-big-card first-big-card first-big-card first-big-card first-big-card"
+            "second-big-card second-big-card second-big-card second-big-card second-big-card second-big-card first-semi-card first-semi-card first-semi-card second-semi-card second-semi-card second-semi-card";
+    }
+
+    &__item {
+        grid-column: span 3;
+        &_1 {
+            grid-area: first-card;
+        }
+
+        &_2 {
+            grid-area: second-card;
+        }
+
+        &_3 {
+            grid-area: third-card;
+        }
+
+        &_4 {
+            grid-area: first-big-card;
+        }
+
+        &_5 {
+            grid-area: second-big-card;
+        }
+
+        &_6 {
+            grid-area: first-semi-card;
+        }
+
+        &_7 {
+            grid-area: second-semi-card;
+        }
+    }
+}
+
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+
+
+    &__picture {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    // &__image {
+    //     width: 100%;
+    // }
+
+    &__time {
+        position: relative;
+        margin-top: auto;
+        padding-left: 18px;
+        color: $colorGrey;
+        font-size: 12px;
+        line-height: 22px;
+
+        &_accent {
+            margin-top: 0;
+            margin-bottom: 2px;
+            color: $colorWhite;
+        }
+
+        &_accent::before {
+            filter: brightness(100);
+        }
+    }
+
+    &__time::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        height: 12px;
+        width: 12px;
+        background-image: url("../images/mdi_calendar_today.svg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        transform: translateY(-50%);
+    }
+
+    &__title {
+        max-width: 260px;
+        margin: 0;
+        margin-bottom: 6px;
+        font-family: 'TTFirsNeue';
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 24px;
+    }
+
+    &_first-big {
+        padding: 22px 30px 30px;
+        @include backgroundImage("../images/projects/4.webp");
+        color: $colorWhite;
+    }
+
+    &_second-big {
+        @include backgroundImage("../images/projects/5.webp");
+        padding: 22px 30px 30px;
+        color: $colorWhite;
+    }
+}
+
+// contacts
+
+.contacts {
+    padding: 38px 0 68px;
+
+    &__main {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 30px;
+    }
+
+    &__left {
+        @include backgroundImage("../images/contacts/background.webp");
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        grid-column: span 8;
+        margin-top: 6px;
+    }
+
+    &__right {
+        grid-column: span 4;
+    }
+
+    &__info {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 68px 50px 50px 60px;
+        background-color: $colorDark;
+    }
+
+    &__address {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    &__location {
+        color: $colorWhite;
+        font-family: 'TTFirsNeue';
+        font-weight: 400;
+        font-size: 24px;
+        font-style: normal;
+        line-height: 22px;
+    }
+
+    &__position {
+        color: $colorLightGrey;
+        font-size: 16px;
+        font-style: normal;
+        line-height: 28px;
+    }
+
+    &__phone {
+        position: relative;
+        padding-left: 23px;
+        color: $colorOrange;
+        font-family: 'TTFirsNeue';
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 21px;
+        text-align: left;
+        text-decoration: none;
+        transform: translateY(3px);
+    }
+
+    &__phone::before {
+        position: absolute;
+        content: "";
+        top: 50%;
+        left: 0;
+        width: 22px;
+        height: 22px;
+        background-image: url("../images/mdi_call.svg");
+        background-size: cover;
+        transform: translateY(-50%);
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__title {
+        margin: 0;
+        margin-bottom: 5px;
+        color: $colorBlack;
+        font-family: 'TTFirsNeue';
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 22px;
+
+        &_accent {
+            margin-bottom: 16px;
+            color: $colorWhite;
+        }
+    }
+
+    &__text {
+        color: $colorWhite;
+        font-family: 'TTFirsNeue';
+        font-size: 24px;
+        font-weight: 400;
+    }
+
+    &__group {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+        width: 100%;
+    }
+
+    &__label {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+
+
+        &_accent {
+            margin-bottom: 18px;
+        }
+
+        &_last {
+            margin-bottom: 15px;
+        }
+    }
+
+    &__textarea,
+    &__input {
+        width: 100%;
+        padding: 16px 23px;
+        color: $colorBlack;
+        font-size: 16px;
+        background-color: $colorDirtyWhite;
+        border: none;
+        outline: none;
+        transition: outline 0.3s ease-in-out, color 0.3s ease-in-out;
+
+        &::placeholder {
+            color: $colorGrey;
+        }
+
+        &:focus-visible {
+            outline: 1px solid $colorOrange;
+            outline-offset: -1px;
+        }
+
+        &:hover::placeholder {
+            color: $colorOrange;
+        }
+
+        &:invalid+.form__error {
+            opacity: 1;
+        }
+
+        &:invalid:not(:placeholder-shown) {
+            outline: 1px solid $colorRed;
+        }
+
+        &:invalid:placeholder-shown+.form__error {
+            opacity: 0;
+        }
+
+        &_accent {
+            padding: 15px 23px;
+            color: $colorLightGrey;
+            background-color: $colorDarkGrey;
+        }
+    }
+
+    &__error {
+        position: absolute;
+        top: 2px;
+        left: 23px;
+        color: $colorRed;
+        font-size: 9px;
+        line-height: 11px;
+        transition: opacity 0.3s ease-in-out;
+        opacity: 0;
+    }
+
+    &__textarea {
+        min-height: 150px;
+        resize: none;
+    }
+}
+
+.close-icon {
+    width: 20px;
+    height: 20px;
+}
+
+// footer
+
+.footer {
+    padding: 25px 0;
+    background-color: $colorBlack;
+
+    &__left {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    &__right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-self: end;
+        gap: 6px;
+    }
+
+    &__container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        gap: 30px;
+    }
+
+    &__studio-info {
+        color: $colorDirtyWhite;
+        font-family: 'TTFirsNeue';
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    &__mobile {
+        display: none;
+    }
+}
+
+.quote {
+    margin: 0;
+
+    &__text,
+    &__autor {
+        margin: 0;
+        color: $colorLightGrey;
+        line-height: 21px;
+    }
+}
+
+.social {
+    --background-social-color: #CACACA;
+
+    &__list {
+        @include cleanListStyles;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 21px;
+    }
+
+    &__link {
+        outline: none;
+
+        &:focus-visible {
+            --background-social-color: #BC572B;
+        }
+
+        &:hover {
+            --background-social-color: #FF6E30;
+        }
+
+        &:active {
+            --background-social-color: #CE4307;
+        }
+    }
+
+    &__icon {
+        width: 30px;
+        height: 30px;
+    }
+}
